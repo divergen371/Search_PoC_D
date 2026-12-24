@@ -28,4 +28,16 @@ defmodule JaRetrieval.FidelityTest do
     assert {:mismatch, %{missing: [], extra: [], first_difference: 2}} =
              Fidelity.compare(@exact, rescored)
   end
+
+  test "質問の一覧を照合し、不一致を質問とともに返す" do
+    search = fn
+      :s2_index, "b" -> [{"x", 1.0}]
+      _, _ -> [{"x", 1.0}, {"y", 0.5}]
+    end
+
+    assert %{
+             s1_index: %{checked: 2, mismatches: []},
+             s2_index: %{checked: 2, mismatches: [{"b", %{missing: ["y"]}}]}
+           } = Fidelity.check(search, ["a", "b"])
+  end
 end
