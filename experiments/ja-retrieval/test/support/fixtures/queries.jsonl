@@ -1,0 +1,8 @@
+{"id":"U1","category":"short_ja","split":"final","query":"記憶","reformulations":["読み込みが遅い"],"required":["T8"],"related":[],"distractors":["T4"]}
+{"id":"U2","category":"identifier","split":"final","query":"SQLITE_BUSY","reformulations":[],"required":["T2"],"related":[],"distractors":["T1"]}
+{"id":"U3","category":"mixed","split":"tune","query":"Gitで書き込みが衝突","reformulations":[],"required":["T2"],"related":["T1"],"distractors":["T3"]}
+{"id":"U4","category":"variant","split":"final","query":"サーバ 設定","reformulations":[],"required":["T4"],"related":[],"distractors":["T1"]}
+{"id":"U5","category":"typo","split":"final","query":"実行準を変えると失敗","reformulations":[],"required":["T6"],"related":[],"distractors":["T5"]}
+{"id":"U6","category":"paraphrase","split":"final","query":"巻き戻しの練習は必要か","reformulations":["元に戻す方法"],"required":["T5"],"related":[],"distractors":["T7"]}
+{"id":"U7","category":"counterexample","split":"final","query":"担当や所有権の分離はいつも必要か","reformulations":[],"required":["T1","T3"],"related":["T2"],"distractors":["T4"]}
+{"id":"U8","category":"no_answer","split":"final","query":"画面の配色を選ぶ基準","reformulations":[],"required":[],"related":[],"distractors":[]}

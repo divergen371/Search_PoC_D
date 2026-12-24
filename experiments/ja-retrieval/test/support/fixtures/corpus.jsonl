@@ -1,0 +1,8 @@
+{"id":"T1","kind":"principle","text":"複数の設定更新が競合したため、所有権を分離した。"}
+{"id":"T2","kind":"case","text":"GitのワークツリーでSQLITE_BUSYが発生し、書き込みを1つの担当に集めて解消した。"}
+{"id":"T3","kind":"observation","text":"読み取り専用のログ収集では、担当を分けなくても問題は起きなかった。","counterexample_of":"T1"}
+{"id":"T4","kind":"case","text":"サーバーの再起動後に古い設定が残っていた。"}
+{"id":"T5","kind":"principle","text":"移行の前に、元に戻す手順を試しておく。"}
+{"id":"T6","kind":"observation","text":"テストの実行順を変えると失敗する例が3件見つかった。"}
+{"id":"T7","kind":"principle","text":"配布した規則には失効の期限を付ける。"}
+{"id":"T8","kind":"case","text":"記憶の一覧を毎回すべて読み込み、応答が遅くなった。"}

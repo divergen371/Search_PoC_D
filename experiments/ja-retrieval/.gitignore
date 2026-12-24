@@ -1,3 +1,6 @@
 _build/
 deps/
 reports/
+
+test/support/fixtures/FROZEN.sha256
+/tmp/
