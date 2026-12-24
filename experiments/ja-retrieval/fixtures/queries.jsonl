@@ -1,0 +1,60 @@
+{"id": "Q01", "category": "short_ja", "split": "tune", "query": "記憶", "reformulations": ["保存した記憶の使い方", "記憶が見つからない"], "required": ["D123", "D128", "D140"], "related": ["D155"], "distractors": ["D127"]}
+{"id": "Q02", "category": "short_ja", "split": "final", "query": "要約", "reformulations": ["要約で失われる情報"], "required": ["D080", "D127", "D135"], "related": ["D121"], "distractors": ["D125"]}
+{"id": "Q03", "category": "short_ja", "split": "tune", "query": "証明書", "reformulations": ["証明書の更新忘れ"], "required": ["D170"], "related": [], "distractors": ["D114"]}
+{"id": "Q04", "category": "short_ja", "split": "final", "query": "索引", "reformulations": ["データベースの索引", "索引の作り直しと削除"], "required": ["D033", "D143", "D151", "D156"], "related": ["D155"], "distractors": ["D187"]}
+{"id": "Q05", "category": "short_ja", "split": "final", "query": "承認", "reformulations": ["利用者に承認を求める場面"], "required": ["D066", "D091", "D097"], "related": ["D085"], "distractors": ["D131"]}
+{"id": "Q06", "category": "short_ja", "split": "tune", "query": "時計のずれ", "reformulations": ["サーバーの時刻が合わない"], "required": ["D178"], "related": [], "distractors": ["D054"]}
+{"id": "Q07", "category": "short_ja", "split": "final", "query": "再送", "reformulations": ["同じ要求がもう一度届く"], "required": ["D004", "D010"], "related": [], "distractors": ["D164", "D168"]}
+{"id": "Q08", "category": "short_ja", "split": "final", "query": "鍵", "reformulations": ["APIの鍵の漏えい", "鍵の無効化"], "required": ["D081", "D087", "D095"], "related": ["D092"], "distractors": ["D108"]}
+{"id": "Q09", "category": "identifier", "split": "tune", "query": "SQLITE_BUSYが出る", "reformulations": ["SQLiteの書き込みの競合"], "required": ["D008"], "related": [], "distractors": ["D009"]}
+{"id": "Q10", "category": "identifier", "split": "final", "query": "deadlock detected の対処", "reformulations": ["ロックの順番"], "required": ["D009"], "related": ["D006"], "distractors": ["D008"]}
+{"id": "Q11", "category": "identifier", "split": "tune", "query": "ENOSPC", "reformulations": ["ディスクの空き容量が足りない"], "required": ["D109"], "related": ["D171"], "distractors": ["D108"]}
+{"id": "Q12", "category": "identifier", "split": "final", "query": "opencode.db の取り込みで重複する", "reformulations": ["OpenCodeの履歴が二重になる"], "required": ["D129"], "related": [], "distractors": ["D010"]}
+{"id": "Q13", "category": "identifier", "split": "final", "query": "heap out of memory", "reformulations": ["メモリ不足で落ちる"], "required": ["D150"], "related": [], "distractors": ["D160"]}
+{"id": "Q14", "category": "identifier", "split": "final", "query": "ECONNRESET が増えた原因", "reformulations": ["接続が途中で切れる"], "required": ["D169"], "related": [], "distractors": ["D167"]}
+{"id": "Q15", "category": "identifier", "split": "final", "query": "undefined_column で旧版が落ちる", "reformulations": ["列名の変更で古いアプリが壊れる"], "required": ["D029"], "related": [], "distractors": ["D040"]}
+{"id": "Q16", "category": "identifier", "split": "tune", "query": "SECURITY DEFINER 関数の危険", "reformulations": ["読み取り専用なのに書き込める"], "required": ["D099"], "related": [], "distractors": ["D088"]}
+{"id": "Q17", "category": "mixed", "split": "final", "query": "AGENTS.mdとCLAUDE.mdの内容が食い違う", "reformulations": ["指示ファイルの正本をどちらにするか"], "required": ["D067"], "related": ["D065"], "distractors": ["D078"]}
+{"id": "Q18", "category": "mixed", "split": "tune", "query": "CIでだけPlaywrightの画像比較が失敗する", "reformulations": ["手元とCIで表示が違う"], "required": ["D051"], "related": [], "distractors": ["D047"]}
+{"id": "Q19", "category": "mixed", "split": "final", "query": "Git worktreeを分けたのにDBの中身が混ざる", "reformulations": ["作業場所ごとのDBの分離"], "required": ["D012"], "related": [], "distractors": ["D049"]}
+{"id": "Q20", "category": "mixed", "split": "final", "query": "NOT NULLの列を追加したら受付が止まった", "reformulations": ["表の書き換えを避けて列を足す"], "required": ["D027"], "related": ["D025"], "distractors": ["D031"]}
+{"id": "Q21", "category": "mixed", "split": "final", "query": "HNSWで絞り込むと結果が足りない", "reformulations": ["近似検索の取りこぼし"], "required": ["D151"], "related": ["D146"], "distractors": ["D096"]}
+{"id": "Q22", "category": "mixed", "split": "tune", "query": "latestを指定したイメージでビルドが壊れた", "reformulations": ["イメージの版を固定する"], "required": ["D107"], "related": ["D101"], "distractors": ["D108"]}
+{"id": "Q23", "category": "mixed", "split": "final", "query": "MCPの応答が大きくて会話があふれる", "reformulations": ["ツールの返す件数を制限する"], "required": ["D134"], "related": ["D125", "D145"], "distractors": ["D129"]}
+{"id": "Q24", "category": "variant", "split": "tune", "query": "サーバへの再試行が集中する", "reformulations": ["リトライの間隔をばらつかせる"], "required": ["D168"], "related": ["D164"], "distractors": ["D178"]}
+{"id": "Q25", "category": "variant", "split": "final", "query": "ﾃﾞｰﾀ移行の戻し手順", "reformulations": ["マイグレーションのロールバック"], "required": ["D022", "D034"], "related": [], "distractors": ["D113"]}
+{"id": "Q26", "category": "variant", "split": "final", "query": "ＪＳＯＮの読み込みでメモリーが足りない", "reformulations": ["大きなファイルを少しずつ処理する"], "required": ["D150"], "related": [], "distractors": ["D160"]}
+{"id": "Q27", "category": "variant", "split": "final", "query": "共有カウンタの値が合わない", "reformulations": ["カウンターの更新が失われる"], "required": ["D019"], "related": [], "distractors": ["D035"]}
+{"id": "Q28", "category": "variant", "split": "final", "query": "使っていないインデックスを消したら取り込みが速くなった", "reformulations": ["不要な索引の削除"], "required": ["D156"], "related": ["D143"], "distractors": ["D033"]}
+{"id": "Q29", "category": "variant", "split": "tune", "query": "タイムゾーンをutcにすると日付がズレる", "reformulations": ["時差で日付が変わる"], "required": ["D054"], "related": [], "distractors": ["D178"]}
+{"id": "Q30", "category": "variant", "split": "final", "query": "古いコンテナーイメージの掃除", "reformulations": ["ビルド環境の空き容量を増やす"], "required": ["D109"], "related": [], "distractors": ["D051"]}
+{"id": "Q31", "category": "typo", "split": "final", "query": "SQLTIE_BUSY", "reformulations": ["データベースがロックされて書き込めない"], "required": ["D008"], "related": [], "distractors": ["D009"]}
+{"id": "Q32", "category": "typo", "split": "tune", "query": "ロックの保時時間を短くする", "reformulations": ["ロックを長く持たない"], "required": ["D003"], "related": [], "distractors": ["D017"]}
+{"id": "Q33", "category": "typo", "split": "final", "query": "移行の途中で失敗して半分だけ新しい形識になった", "reformulations": ["移行を途中から再開する"], "required": ["D028"], "related": [], "distractors": ["D033"]}
+{"id": "Q34", "category": "typo", "split": "final", "query": "Playwrihgtの画像比較", "reformulations": ["画像比較のテストが失敗する"], "required": ["D051"], "related": [], "distractors": ["D148"]}
+{"id": "Q35", "category": "typo", "split": "tune", "query": "証名書の期限切れ", "reformulations": ["証明書の期限が切れた"], "required": ["D170"], "related": [], "distractors": ["D114"]}
+{"id": "Q36", "category": "typo", "split": "final", "query": "ECONNRSETが夜間に出る", "reformulations": ["夜だけ接続が切れる"], "required": ["D169"], "related": [], "distractors": ["D120"]}
+{"id": "Q37", "category": "paraphrase", "split": "tune", "query": "二重送信されても安全にしたい", "reformulations": ["冪等な処理の作り方", "重複リクエストの防止"], "required": ["D004", "D010"], "related": [], "distractors": ["D129"]}
+{"id": "Q38", "category": "paraphrase", "split": "final", "query": "お互いに相手を待って固まる", "reformulations": ["デッドロックの防止", "ロックの取り方"], "required": ["D006", "D009"], "related": [], "distractors": ["D166"]}
+{"id": "Q39", "category": "paraphrase", "split": "final", "query": "うまくいったと言われたが本当に動いたのか", "reformulations": ["作業の報告を信用してよいか", "確かめずに完了と言う"], "required": ["D122", "D136"], "related": ["D133"], "distractors": ["D175"]}
+{"id": "Q40", "category": "paraphrase", "split": "tune", "query": "昔のメモと現状が食い違う場合の優先度", "reformulations": ["古い情報と新しい情報のどちらを信じるか", "記録が最新かを確認する"], "required": ["D123", "D128"], "related": [], "distractors": ["D067"]}
+{"id": "Q41", "category": "paraphrase", "split": "final", "query": "知らない人の投稿に命令が紛れていた", "reformulations": ["プロンプトインジェクションの対策", "外部の入力に含まれる指示"], "required": ["D084", "D090"], "related": [], "distractors": ["D086"]}
+{"id": "Q42", "category": "paraphrase", "split": "tune", "query": "アラートが多すぎて誰も見ない", "reformulations": ["通知を減らしたい", "不要な警告の整理"], "required": ["D162", "D175"], "related": [], "distractors": ["D120"]}
+{"id": "Q43", "category": "paraphrase", "split": "final", "query": "間に合わせの対応が時代遅れになって害になった", "reformulations": ["古くなった手順が残っている", "バージョンが上がって不要になった対処"], "required": ["D069"], "related": [], "distractors": ["D128"]}
+{"id": "Q44", "category": "paraphrase", "split": "tune", "query": "画面が重いので何から手を付けるか", "reformulations": ["遅い原因の調べ方", "パフォーマンス改善の進め方"], "required": ["D141"], "related": ["D147"], "distractors": ["D148"]}
+{"id": "Q45", "category": "paraphrase", "split": "final", "query": "担当が替わって経緯が分からない", "reformulations": ["なぜそう決めたのかを残す方法", "過去の議論の記録"], "required": ["D181", "D187"], "related": [], "distractors": ["D120"]}
+{"id": "Q46", "category": "paraphrase", "split": "final", "query": "たまにしか落ちない検証の扱い", "reformulations": ["不安定なテスト", "再実行すると通る"], "required": ["D043", "D057"], "related": ["D047"], "distractors": ["D048"]}
+{"id": "Q47", "category": "counterexample", "split": "final", "query": "並行作業では必ず担当範囲を分けるべきか", "reformulations": ["担当を分けなくてよい場合"], "required": ["D001", "D015"], "related": [], "distractors": ["D124"]}
+{"id": "Q48", "category": "counterexample", "split": "final", "query": "大きな更新は区切るべきか、一括でもよいか", "reformulations": ["一度に更新して問題ない規模"], "required": ["D023", "D036"], "related": [], "distractors": ["D188"]}
+{"id": "Q49", "category": "counterexample", "split": "tune", "query": "修正の前に必ずテストを書くべきか", "reformulations": ["テストを先に書かなくてよい場合"], "required": ["D041", "D058"], "related": [], "distractors": ["D044"]}
+{"id": "Q50", "category": "counterexample", "split": "final", "query": "スキルを作るのは何回繰り返してからか", "reformulations": ["一度だけの手順もスキルにするか"], "required": ["D063", "D079"], "related": [], "distractors": ["D184"]}
+{"id": "Q51", "category": "counterexample", "split": "tune", "query": "キャッシュを捨てる時期は必ず決めるのか", "reformulations": ["期限のないキャッシュでよい場合"], "required": ["D142", "D158"], "related": ["D149"], "distractors": ["D152"]}
+{"id": "Q52", "category": "counterexample", "split": "final", "query": "障害ではまず直前の公開を戻せばよいか", "reformulations": ["戻しても直らない障害"], "required": ["D161", "D177"], "related": [], "distractors": ["D113"]}
+{"id": "Q53", "category": "counterexample", "split": "final", "query": "重複したコードはいつ共通化するか", "reformulations": ["二回の重複でまとめるべき場合"], "required": ["D184", "D197"], "related": ["D191"], "distractors": ["D129"]}
+{"id": "Q54", "category": "no_answer", "split": "final", "query": "Kubernetesのノードを追加する手順", "reformulations": ["クラスターの拡張"], "required": [], "related": [], "distractors": []}
+{"id": "Q55", "category": "no_answer", "split": "tune", "query": "画面の配色を決める基準", "reformulations": ["見やすい色の選び方"], "required": [], "related": [], "distractors": []}
+{"id": "Q56", "category": "no_answer", "split": "final", "query": "iPhoneアプリの審査で却下された理由", "reformulations": ["App Storeの審査への対応"], "required": [], "related": [], "distractors": []}
+{"id": "Q57", "category": "no_answer", "split": "final", "query": "翻訳ファイルの管理方法", "reformulations": ["多言語対応の進め方"], "required": [], "related": [], "distractors": []}
+{"id": "Q58", "category": "no_answer", "split": "tune", "query": "GPUの割り当てが足りない", "reformulations": ["学習用の計算資源の確保"], "required": [], "related": [], "distractors": []}
+{"id": "Q59", "category": "no_answer", "split": "final", "query": "会議の議事録を自動で作りたい", "reformulations": ["音声の文字起こし"], "required": [], "related": [], "distractors": []}
+{"id": "Q60", "category": "no_answer", "split": "final", "query": "メールの配信停止に対応する", "reformulations": ["購読を解除する仕組み"], "required": [], "related": [], "distractors": []}
