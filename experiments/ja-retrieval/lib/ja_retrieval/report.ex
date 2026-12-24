@@ -157,8 +157,8 @@ defmodule JaRetrieval.Report do
     end
   end
 
-  defp bench(:not_measured, _passed), do: "未測定"
   defp bench(_rows, false), do: "忠実度が不合格のため非表示"
+  defp bench(:not_measured, true), do: "未測定"
 
   defp bench(rows, true) do
     [
