@@ -128,7 +128,7 @@ I2 の `LIKE` では `%`、`_`、`\` をエスケープする。
 | `case` | `cases.situation` と `action_taken` |
 | `observation` | `observations.observed_statement` |
 
-**質問**: `id`、`category`、`split`、`query`、`reformulations`（言い直し、最大2件）、`required`（必ず見つけるべき文書ID）、`related`（あれば役立つ文書ID）。
+**質問**: `id`、`category`、`split`、`query`、`reformulations`（言い直し、最大2件）、`required`（必ず見つけるべき文書ID）、`related`（あれば役立つ文書ID）、`distractors`（似ているが正解ではない文書ID）。
 
 | 分類 | 件数 | 確かめること |
 |---|---:|---|
@@ -141,7 +141,7 @@ I2 の `LIKE` では `%`、`_`、`\` をエスケープする。
 | 反例 | 7 | 主張と、それを覆す反例の両方 |
 | 該当なし | 7 | 正解が存在しない質問 |
 
-似ているが正解ではない文書を、該当なしを除く各質問に1件以上用意する。
+似ているが正解ではない文書を、該当なしを除く各質問に1件以上用意し、`distractors` に記録する。
 
 ### 偏りを防ぐ手順
 
