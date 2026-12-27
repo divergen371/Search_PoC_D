@@ -34,6 +34,7 @@ scripts/with_db.sh mix test --include db    # すべてのテスト
 mix ja.fixtures check                       # データの検査
 mix ja.fixtures freeze                      # レビュー後に凍結
 scripts/with_db.sh mix ja.run               # 測定して reports/ に出力
+scripts/with_db.sh mix run --no-start scripts/index_check.exs   # 索引の使われ方を調べる（約5分）
 ```
 
 凍結していないデータや、凍結後に変更したデータでは測定できません。オプションは `mix help ja.run` で確認できます。
