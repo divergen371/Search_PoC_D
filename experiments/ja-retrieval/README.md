@@ -2,7 +2,7 @@
 
 埋め込みなしの3つの検索方式を、同じ日本語データで比べる実験です。結果は Veteran の TASK-11（ハイブリッド検索）の判断材料にします。
 
-- [設計書](DESIGN.md) / [実装計画](PLAN.md) / [データのレビュー表](fixtures/README.md)
+- [設計書](DESIGN.md) / [実装計画](PLAN.md) / [データのレビュー表](fixtures/README.md) / [測定結果と推奨](RESULTS.md)
 
 | 方式 | 内容 |
 |---|---|
