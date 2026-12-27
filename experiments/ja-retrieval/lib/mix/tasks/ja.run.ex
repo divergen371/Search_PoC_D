@@ -11,7 +11,7 @@ defmodule Mix.Tasks.Ja.Run do
   """
   use Mix.Task
 
-  alias JaRetrieval.{Bench, Corpus, DB, Evaluation, Fidelity, Fixtures, Report, Search}
+  alias JaRetrieval.{Bench, Corpus, DB, Evaluation, Fidelity, Fixtures, Plan, Report, Search}
 
   @switches [dir: :string, split: :string, skip_bench: :boolean, sizes: :string, out: :string]
 
@@ -37,7 +37,7 @@ defmodule Mix.Tasks.Ja.Run do
     search = &Search.run(corpus, &1, &2).results
     queries = Enum.filter(data.queries, &(&1.split == split))
 
-    fidelity = Fidelity.check(search, Enum.flat_map(queries, &[&1.query | &1.reformulations]))
+    fidelity = fidelity(corpus, Enum.flat_map(queries, &[&1.query | &1.reformulations]))
     {rows, failures} = Evaluation.run(queries, search, data.docs)
     {fidelity, bench} = bench(conn, data.docs, queries, fidelity, opts)
 
@@ -55,6 +55,27 @@ defmodule Mix.Tasks.Ja.Run do
     File.mkdir_p!(Path.dirname(path))
     File.write!(path, report)
     Mix.shell().info("wrote #{path}")
+  end
+
+  # 小さなデータでは PostgreSQL が索引を使わないことが多い。索引そのものを確かめるため、
+  # 既定の計画に加えて、索引を強制した場合も照合する。
+  defp fidelity(corpus, queries) do
+    forced =
+      Plan.force_index(corpus.conn, fn tx ->
+        %{corpus | conn: tx}
+        |> check(queries)
+        |> Map.new(fn {method, result} -> {:"#{method}_forced", result} end)
+      end)
+
+    corpus |> check(queries) |> Map.merge(forced)
+  end
+
+  defp check(corpus, queries) do
+    (&Search.run(corpus, &1, &2).results)
+    |> Fidelity.check(queries)
+    |> Map.new(fn {method, result} ->
+      {method, Map.put(result, :index_used, Plan.index_used(corpus.conn, method, queries))}
+    end)
   end
 
   defp bench(conn, docs, queries, fidelity, opts) do

@@ -9,7 +9,9 @@ defmodule JaRetrieval.Report do
     s2: "S2",
     s3: "S3",
     s1_index: "S1（索引あり）",
-    s2_index: "S2（索引あり）"
+    s2_index: "S2（索引あり）",
+    s1_index_forced: "S1（索引を強制）",
+    s2_index_forced: "S2（索引を強制）"
   }
   @categories [
     {"short_ja", "短い日本語"},
@@ -44,7 +46,8 @@ defmodule JaRetrieval.Report do
     rows =
       for {method, result} <- Enum.sort(results) do
         verdict = if result.mismatches == [], do: "合格", else: "**不合格**"
-        [@names[method], result.checked, length(result.mismatches), verdict]
+        used = if n = result[:index_used], do: ratio(n, result.checked), else: "—"
+        [@names[method], result.checked, used, length(result.mismatches), verdict]
       end
 
     details =
@@ -52,7 +55,7 @@ defmodule JaRetrieval.Report do
           {query, detail} <- mismatches,
           do: "- #{@names[method]} 「#{query}」: #{inspect(detail)}"
 
-    [table(["経路", "照合した質問", "不一致", "判定"], rows) | join_lines(details)]
+    [table(["経路", "照合した質問", "索引を使った質問", "不一致", "判定"], rows) | join_lines(details)]
   end
 
   defp usefulness(:not_measured, _failures), do: "未測定"
@@ -71,7 +74,7 @@ defmodule JaRetrieval.Report do
           recall_table(in_mode, failures, :found5),
           "その他の指標",
           other_table(in_mode, failures),
-          differences(in_mode),
+          differences(in_mode, @methods -- Map.keys(failures)),
           "見つからなかった正解（上位10件）",
           missed_table(in_mode)
         ]
@@ -119,21 +122,23 @@ defmodule JaRetrieval.Report do
     end
   end
 
-  defp differences(rows) do
+  defp differences(rows, measured) do
     found =
-      Map.new(@methods, fn method ->
+      Map.new(measured, fn method ->
         {method,
          for(row <- rows, row.method == method, id <- row.hits, do: "#{row.query_id}→#{id}")}
       end)
 
     only =
-      for method <- @methods do
+      for method <- measured do
         others = found |> Map.delete(method) |> Map.values() |> List.flatten()
         "- #{@names[method]}だけ: #{listing(found[method] -- others)}"
       end
 
     pairs =
       for {a, b} <- [s1: :s2, s2: :s1, s2: :s3],
+          a in measured,
+          b in measured,
           do: "- #{@names[a]}で見つかり、#{@names[b]}で漏れた: #{listing(found[a] -- found[b])}"
 
     ["方式ごとの差（質問→正解）" | join_lines(only ++ pairs)]
@@ -174,21 +179,20 @@ defmodule JaRetrieval.Report do
           [r.size, @names[r.method] | Enum.map(times, &number/1)]
         end
       ),
-      "候補件数は採点した文書数。「照合で除外」は、索引が候補にしたものの本文の照合で外れた最大件数。",
+      "候補件数は、SQL が返して採点した文書数。索引が選んだ件数ではない。「索引を使った質問」以外は、PostgreSQL が全件走査を選んだ。",
       table(
-        ["件数", "経路", "候補 p50", "候補 最大", "照合で除外 最大"] ++
-          ["メモリ準備", "索引の構築", "索引のサイズ（KB）", "使われた索引"],
+        ["件数", "経路", "候補 p50", "候補 最大"] ++
+          ["メモリ準備", "索引の構築", "索引のサイズ（KB）", "索引を使った質問"],
         for r <- rows do
           [
             r.size,
             @names[r.method],
             ratio(r.candidates_p50, r.size, " "),
             ratio(r.candidates_max, r.size, " "),
-            number(r.recheck_removed_max),
             number(r.prep_ms),
             number(r.index_ms),
             number(r.index_bytes && div(r.index_bytes, 1024)),
-            if(r.plans == [], do: "—", else: Enum.join(r.plans, ", "))
+            if(r.index_used, do: ratio(r.index_used, r.queries), else: "—")
           ]
         end
       )

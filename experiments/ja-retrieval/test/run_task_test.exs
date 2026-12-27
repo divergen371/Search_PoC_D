@@ -34,6 +34,9 @@ defmodule JaRetrieval.RunTaskTest do
     for item <- ~w(PostgreSQL Elixir OTP ロケール CPU データのハッシュ コミット 未コミットの変更),
         do: assert(text =~ "| #{item} |")
 
+    # 索引を強制した照合では、語が取れる質問すべてが索引を通る。
+    assert text =~ ~r/S1（索引を強制） \| (\d+) \| \d+\/\1 \(\d+%\) \| 0 \| 合格/
+    assert text =~ ~r/S2（索引を強制） \| (\d+) \| \1\/\1 \(100%\) \| 0 \| 合格/
     assert text =~ Fixtures.digest(dir)
     refute text =~ "未測定"
     # 調整用の質問（U3）は含めない。

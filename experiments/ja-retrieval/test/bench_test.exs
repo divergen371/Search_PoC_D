@@ -55,10 +55,11 @@ defmodule JaRetrieval.BenchTest do
     end
 
     exact = Enum.find(rows, &(&1.method == :s2))
-    assert %{db_ms_p50: nil, index_ms: nil, index_bytes: nil, plans: []} = exact
+    assert %{db_ms_p50: nil, index_ms: nil, index_bytes: nil, index_used: nil} = exact
     assert exact.candidates_p50 == 50
 
     indexed = Enum.find(rows, &(&1.method == :s2_index))
     assert indexed.db_ms_p95 > 0 and indexed.fetch_p50 > 0 and indexed.index_bytes > 0
+    assert indexed.queries == 3 and indexed.index_used in 0..3
   end
 end

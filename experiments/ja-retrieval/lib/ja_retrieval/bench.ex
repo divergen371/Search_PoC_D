@@ -1,7 +1,7 @@
 defmodule JaRetrieval.Bench do
   @moduledoc "文書数を変えて、総当たりと索引ありの速度を内訳付きで測る。"
 
-  alias JaRetrieval.{Corpus, DB, Fidelity, Search, Synth}
+  alias JaRetrieval.{Corpus, DB, Fidelity, Plan, Search, Synth}
 
   @methods [:s1, :s1_index, :s2, :s2_index]
   @rounds 5
@@ -71,8 +71,8 @@ defmodule JaRetrieval.Bench do
       end
 
     totals = Enum.map(samples, &(&1.fetch_ms + &1.score_ms))
-    explained = Enum.map(queries, &explain(corpus.conn, method, &1))
-    db_ms = explained |> Enum.map(& &1.ms) |> Enum.reject(&is_nil/1)
+    plans = Enum.map(queries, &Plan.run(corpus.conn, method, &1))
+    db_ms = for %{ms: ms} <- plans, do: ms
     index = index_of(method, indexes)
 
     %{
@@ -88,11 +88,11 @@ defmodule JaRetrieval.Bench do
       score_p95: samples |> Enum.map(& &1.score_ms) |> percentile(95),
       candidates_p50: samples |> Enum.map(& &1.candidates) |> percentile(50),
       candidates_max: samples |> Enum.map(& &1.candidates) |> Enum.max(),
-      recheck_removed_max: explained |> Enum.map(& &1.removed) |> Enum.max(),
       prep_ms: prep_ms,
       index_ms: index && index.ms,
       index_bytes: index && index.bytes,
-      plans: explained |> Enum.flat_map(& &1.indexes) |> Enum.uniq() |> Enum.sort()
+      queries: length(queries),
+      index_used: index && Enum.count(plans, &Plan.used?/1)
     }
   end
 
@@ -102,29 +102,4 @@ defmodule JaRetrieval.Bench do
 
   defp percentile_or_nil([], _p), do: nil
   defp percentile_or_nil(values, p), do: percentile(values, p)
-
-  defp explain(conn, method, query) do
-    case Search.sql(method, query) do
-      nil ->
-        %{ms: nil, removed: 0, indexes: []}
-
-      {sql, params} ->
-        plan =
-          conn
-          |> DB.query!("EXPLAIN (ANALYZE, FORMAT TEXT) " <> sql, params)
-          |> Map.fetch!(:rows)
-          |> Enum.join("\n")
-
-        [_, ms] = Regex.run(~r/Execution Time: ([\d.]+) ms/, plan)
-
-        removed =
-          case Regex.run(~r/Rows Removed by Index Recheck: (\d+)/, plan) do
-            [_, count] -> String.to_integer(count)
-            nil -> 0
-          end
-
-        indexes = ~r/Index Scan on (\S+)/ |> Regex.scan(plan) |> Enum.map(&List.last/1)
-        %{ms: String.to_float(ms), removed: removed, indexes: indexes}
-    end
-  end
 end

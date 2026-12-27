@@ -2,7 +2,11 @@ defmodule JaRetrieval.ReportTest do
   use ExUnit.Case, async: true
   alias JaRetrieval.Report
 
-  @ok %{s1_index: %{checked: 2, mismatches: []}, s2_index: %{checked: 2, mismatches: []}}
+  @ok %{
+    s1_index: %{checked: 2, mismatches: [], index_used: 1},
+    s2_index: %{checked: 2, mismatches: []},
+    s2_index_forced: %{checked: 2, mismatches: [], index_used: 2}
+  }
 
   defp row(overrides) do
     Map.merge(
@@ -40,11 +44,11 @@ defmodule JaRetrieval.ReportTest do
       score_p95: 0.2,
       candidates_p50: 40,
       candidates_max: 900,
-      recheck_removed_max: 0,
+      queries: 40,
+      index_used: 6,
       prep_ms: 12.0,
       index_ms: 3.0,
-      index_bytes: 2048,
-      plans: ["docs_grams_i1"]
+      index_bytes: 2048
     }
   end
 
@@ -79,6 +83,9 @@ defmodule JaRetrieval.ReportTest do
     text = render(%{failures: %{s3: "接続が切れた"}})
     assert text =~ "S3: 未測定（接続が切れた）"
     assert text =~ "| 合計 | 1/1 (100%) | — | 未測定 |"
+    # 失敗した方式を「漏れた」と数えない。
+    refute text =~ "S3で漏れた"
+    refute text =~ "S3だけ"
   end
 
   test "方式ごとの差と、漏れた質問を示す" do
@@ -100,7 +107,14 @@ defmodule JaRetrieval.ReportTest do
     text = render(%{})
     assert text =~ "| 1000 | S2（索引あり） | 1.0 | 2.5 |"
     assert text =~ "900 (90%)"
-    assert text =~ "docs_grams_i1"
+    assert text =~ "6/40 (15%)"
+  end
+
+  test "忠実度の照合で、実際に索引を使った質問の数を示す" do
+    text = render(%{})
+    assert text =~ "| S1（索引あり） | 2 | 1/2 (50%) | 0 | 合格 |"
+    assert text =~ "| S2（索引あり） | 2 | — | 0 | 合格 |"
+    assert text =~ "| S2（索引を強制） | 2 | 2/2 (100%) | 0 | 合格 |"
   end
 
   test "忠実度が不合格なら速度を示さない" do
@@ -110,7 +124,7 @@ defmodule JaRetrieval.ReportTest do
     text = render(%{fidelity: bad})
     assert text =~ "忠実度が不合格のため非表示"
     assert text =~ "質問"
-    refute text =~ "docs_grams_i1"
+    refute text =~ "6/40"
   end
 
   test "測定しなかった節は未測定と示す" do
